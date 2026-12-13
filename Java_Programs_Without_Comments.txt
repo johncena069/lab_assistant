@@ -1,5 +1,4 @@
 JAVA LAB PROGRAMS (COMMENTS REMOVED)
-Source: Java Programs Manual.pdf
 
 1. MATRIX ADDITION
 
@@ -95,7 +94,7 @@ class StackDemo {
         int choice, value;
 
         do {
-            System.out.println("\\n--- STACK MENU ---");
+            System.out.println("\n--- STACK MENU ---");
             System.out.println("1. Push");
             System.out.println("2. Pop");
             System.out.println("3. Display");
@@ -151,7 +150,7 @@ class Student {
     }
 
     void display() {
-        System.out.println(USN + "\\t" + Name + "\\t" + Branch + "\\t" + Phone);
+        System.out.println(USN + "\t" + Name + "\t" + Branch + "\t" + Phone);
     }
 }
 
@@ -165,7 +164,7 @@ public class StudentDemo {
         Student[] students = new Student[n];
 
         for (int i = 0; i < n; i++) {
-            System.out.println("\\nEnter details of student " + (i + 1));
+            System.out.println("\nEnter details of student " + (i + 1));
 
             System.out.print("USN: ");
             String u = sc.next();
@@ -182,8 +181,8 @@ public class StudentDemo {
             students[i] = new Student(u, name, b, p);
         }
 
-        System.out.println("\\nStudent Details");
-        System.out.println("USN\\tName\\tBranch\\tPhone");
+        System.out.println("\nStudent Details");
+        System.out.println("USN\tName\tBranch\tPhone");
 
         for (int i = 0; i < n; i++) {
             students[i].display();
@@ -295,7 +294,7 @@ public class ResizableDemo {
         r.resizeWidth(20);
         r.resizeHeight(15);
 
-        System.out.println("\\nResized Rectangle:");
+        System.out.println("\nResized Rectangle:");
         r.display();
     }
 }
@@ -348,7 +347,7 @@ public class DivisionDemo {
 
         try {
             if (b == 0) {
-                throw new DivisionByZero("Division by zero is not allowed")
+                throw new DivisionByZero("Division by zero is not allowed");
 
 
             }
