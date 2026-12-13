@@ -1,0 +1,465 @@
+JAVA LAB PROGRAMS (COMMENTS REMOVED)
+Source: Java Programs Manual.pdf
+
+1. MATRIX ADDITION
+
+import java.util.Scanner;
+
+public class MatrixAddition {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the order of matrix: ");
+        int n = sc.nextInt();
+
+        int[][] a = new int[n][n];
+        int[][] b = new int[n][n];
+        int[][] sum = new int[n][n];
+
+        System.out.println("Enter elements of first matrix:");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Enter elements of second matrix:");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                b[i][j] = sc.nextInt();
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                sum[i][j] = a[i][j] + b[i][j];
+            }
+        }
+
+        System.out.println("Sum of the two matrices:");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(sum[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+
+
+2. STACK OPERATIONS
+
+import java.util.Scanner;
+
+class Stack {
+    int[] stack = new int[10];
+    int top = -1;
+
+    void push(int value) {
+        if (top == 9) {
+            System.out.println("Stack Overflow");
+        } else {
+            top++;
+            stack[top] = value;
+            System.out.println(value + " pushed into stack");
+        }
+    }
+
+    void pop() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+        } else {
+            System.out.println(stack[top] + " popped from stack");
+            top--;
+        }
+    }
+
+    void display() {
+        if (top == -1) {
+            System.out.println("Stack is Empty");
+        } else {
+            System.out.println("Stack elements are:");
+            for (int i = top; i >= 0; i--) {
+                System.out.println(stack[i]);
+            }
+        }
+    }
+}
+
+class StackDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Stack s = new Stack();
+        int choice, value;
+
+        do {
+            System.out.println("\\n--- STACK MENU ---");
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Display");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value to push: ");
+                    value = sc.nextInt();
+                    s.push(value);
+                    break;
+
+                case 2:
+                    s.pop();
+                    break;
+
+                case 3:
+                    s.display();
+                    break;
+
+                case 4:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
+
+3. STUDENT DETAILS
+
+import java.util.Scanner;
+
+class Student {
+    String USN;
+    String Name;
+    String Branch;
+    String Phone;
+
+    Student(String u, String n, String b, String p) {
+        USN = u;
+        Name = n;
+        Branch = b;
+        Phone = p;
+    }
+
+    void display() {
+        System.out.println(USN + "\\t" + Name + "\\t" + Branch + "\\t" + Phone
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        Student[] students = new Student[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\\nEnter details of student " + (i + 1));
+
+            System.out.print("USN: ");
+            String u = sc.next();
+
+            System.out.print("Name: ");
+            String name = sc.next();
+
+            System.out.print("Branch: ");
+            String b = sc.next();
+
+            System.out.print("Phone: ");
+            String p = sc.next();
+
+            students[i] = new Student(u, name, b, p);
+        }
+
+        System.out.println("\\nStudent Details");
+        System.out.println("USN\\tName\\tBranch\\tPhone");
+
+        for (int i = 0; i < n; i++) {
+            students[i].display();
+        }
+
+        sc.close();
+    }
+}
+
+
+4. SHAPE POLYMORPHISM
+
+class Shape {
+    void draw() {
+        System.out.println("Drawing Shape");
+    }
+
+    void erase() {
+        System.out.println("Erasing Shape");
+    }
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing Circle");
+    }
+
+    void erase() {
+        System.out.println("Erasing Circle");
+    }
+}
+
+class Triangle extends Shape {
+    void draw() {
+        System.out.println("Drawing Triangle");
+    }
+
+    void erase() {
+        System.out.println("Erasing Triangle");
+    }
+}
+
+class Square extends Shape {
+    void draw() {
+        System.out.println("Drawing Square");
+    }
+
+    void erase() {
+        System.out.println("Erasing Square");
+    }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape s;
+
+        s = new Circle();
+        s.draw();
+        s.erase();
+
+        s = new Triangle();
+        s.draw();
+        s.erase();
+
+        s = new Square();
+        s.draw();
+        s.erase();
+    }
+}
+
+
+5. RESIZABLE INTERFACE
+
+interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+
+class Rectangle implements Resizable {
+    int width;
+    int height;
+
+    Rectangle(int w, int h) {
+        width = w;
+        height = h;
+    }
+
+    public void resizeWidth(int w) {
+        width = w;
+    }
+
+    public void resizeHeight(int h) {
+        height = h;
+    }
+
+    void display() {
+        System.out.println("Width = " + width);
+        System.out.println("Height = " + height);
+    }
+}
+
+public class ResizableDemo {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle(10, 5);
+
+        System.out.println("Original Rectangle:");
+        r.display();
+
+        r.resizeWidth(20);
+        r.resizeHeight(15);
+
+        System.out.println("\\nResized Rectangle:");
+        r.display();
+    }
+}
+
+
+6. PACKAGE IMPLEMENTATION
+
+Message.java
+
+package mypack;
+
+public class Message {
+    public void display() {
+        System.out.println("Welcome to mypack package");
+    }
+}
+
+
+PackageDemo.java
+
+import mypack.Message;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        Message m = new Message();
+        m.display();
+    }
+}
+
+
+7. CUSTOM EXCEPTION
+
+import java.util.Scanner;
+
+class DivisionByZero extends Exception {
+    DivisionByZero(String message) {
+        super(message);
+    }
+}
+
+public class DivisionDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter numerator: ");
+        int a = sc.nextInt();
+
+        System.out.print("Enter denominator: ");
+        int b = sc.nextInt();
+
+        try {
+            if (b == 0) {
+                throw new DivisionByZero("Division by zero is not allowed")
+
+
+            }
+
+            int result = a / b;
+            System.out.println("Result = " + result);
+
+        } catch (DivisionByZero e) {
+            System.out.println("Exception: " + e.getMessage());
+
+        } finally {
+            System.out.println("Finally block executed");
+        }
+
+        sc.close();
+    }
+}
+
+
+8. MULTITHREADING
+
+class MyThread extends Thread {
+    MyThread() {
+        super();
+        System.out.println("Child thread created");
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Child Thread: " + i);
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class ThreadDemo {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+
+        t.start();
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Main Thread: " + i);
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+
+9. ENUMERATION
+
+import java.util.Scanner;
+
+enum Department {
+    CSE, ISE, ECE, MECH
+}
+
+public class DepartmentDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter department: ");
+        String name = sc.next();
+
+        Department department = Department.valueOf(name.toUpperCase());
+
+        System.out.println("Selected Department: " + department);
+
+        sc.close();
+    }
+}
+
+
+10. AUTOBOXING AND UNBOXING
+
+import java.util.Scanner;
+
+public class MarksDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter marks of Subject 1: ");
+        String s1 = sc.next();
+
+        System.out.print("Enter marks of Subject 2: ");
+        String s2 = sc.next();
+
+        System.out.print("Enter marks of Subject 3: ");
+        String s3 = sc.next();
+
+        Integer mark1 = Integer.valueOf(s1);
+        Integer mark2 = Integer.valueOf(s2);
+        Integer mark3 = Integer.valueOf(s3);
+
+        int total = mark1 + mark2 + mark3;
+
+        double average = total / 3.0;
+
+        System.out.println("Total = " + total);
+        System.out.println("Average = " + average);
+
+        sc.close();
+    }
+}
