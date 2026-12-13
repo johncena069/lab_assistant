@@ -151,7 +151,7 @@ class Student {
     }
 
     void display() {
-        System.out.println(USN + "\\t" + Name + "\\t" + Branch + "\\t" + Phone
+        System.out.println(USN + "\\t" + Name + "\\t" + Branch + "\\t" + Phone);
     }
 }
 
